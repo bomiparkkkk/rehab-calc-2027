@@ -307,11 +307,11 @@
           <dl class="metrics">
             <div class="metric">
               <dt>예상 탕감액</dt>
-              <dd><span id="out-forgiven">19,098,500</span><span class="unit">원</span></dd>
+              <dd><span id="out-forgiven">19,098,500</span><span class="unit" id="out-forgiven-unit">원</span></dd>
             </div>
             <div class="metric is-rate">
               <dt>예상 탕감률</dt>
-              <dd><span id="out-rate">38.2</span><span class="unit">%</span></dd>
+              <dd><span id="out-rate">38.2</span><span class="unit" id="out-rate-unit">%</span></dd>
               <div class="ratebar" aria-hidden="true"><span id="out-rate-bar" style="width:38.2%"></span></div>
             </div>
           </dl>
@@ -432,7 +432,7 @@
         </li>
         <li>
           <strong>탕감액·탕감률 계산</strong>
-          총 채무 − 총 변제액이 탕감액, 총 채무 대비 비율이 탕감률입니다. 총 변제액이 채무보다 크면 ‘전액 변제’로 표시됩니다.
+          총 채무 − 총 변제액이 탕감액, 총 채무 대비 비율이 탕감률입니다. 총 변제액이 채무보다 크면 ‘전액 변제’로 표시됩니다. 가용소득이 0원이면 변제계획 자체를 세울 수 없으므로 탕감액·탕감률은 100%가 아니라 <strong>‘산정 불가’</strong>로 표시됩니다.
         </li>
       </ol>
 

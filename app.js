@@ -95,6 +95,8 @@
       fullRepay: false,     // 총 채무 전액 변제
       zeroDisposable: disposable === 0 && income > 0,
       noIncome: income === 0,
+      // 가용소득이 0원 → 변제계획 자체를 산정할 수 없음 (탕감률 100%가 아님)
+      noPlan: disposable === 0 && debt > 0,
       assetsOverDebt: debt > 0 && assets >= debt,
       overUnsecuredLimit: debt > DEBT_LIMIT.UNSECURED
     };
@@ -133,6 +135,8 @@
       assets: assets,
       forgiven: forgiven,
       rate: rate,
+      // 변제계획을 세울 수 있는지 (가용소득 > 0). 0원이면 탕감액·탕감률은 '산정 불가'.
+      formable: disposable > 0,
       flags: flags
     };
   }
@@ -184,7 +188,9 @@
       saving: document.getElementById('out-saving'),
       savingText: document.getElementById('out-saving-text'),
       forgiven: document.getElementById('out-forgiven'),
+      forgivenUnit: document.getElementById('out-forgiven-unit'),
       rate: document.getElementById('out-rate'),
+      rateUnit: document.getElementById('out-rate-unit'),
       rateBar: document.getElementById('out-rate-bar'),
       alerts: document.getElementById('out-alerts'),
       tLiving26: document.getElementById('t-living-26'),
@@ -336,16 +342,46 @@
       var d = cmp.diffMonthly;
       var dt = cmp.diffTotal;
 
+      // ① 가용소득이 0원이면 변제계획 자체가 서지 않는다 → '절감액'을 말할 수 없음
+      if (!res.formable) {
+        el.saving.className = 'saving is-none';
+        if (res.flags.noIncome) {
+          el.savingText.innerHTML = '월 소득을 입력하면 2026년·2027년 비교가 표시됩니다.';
+          return;
+        }
+        var head = '월 소득이 인정 생계비 <strong>' + formatNumber(res.need) + '원</strong> 이하라 가용소득이 0원입니다.';
+        if (d > 0) {
+          // 2026년에는 변제금이 있었지만 2027년 기준으로는 0원이 된 경우
+          el.savingText.innerHTML = head +
+            ' 2026년 기준으로는 월 <strong>' + formatNumber(cmp.y2026.monthly) +
+            '원</strong>을 갚는 조건이 되지만, 2027년 기준으로는 변제계획 산정이 어렵습니다.';
+        } else {
+          el.savingText.innerHTML = head + ' 2026·2027년 모두 변제계획 산정이 어렵습니다.';
+        }
+        return;
+      }
+
+      // ② 2027년 가용소득이 2026년보다 커서 월 변제금이 늘어난 경우(생계비 역전 등)
       if (d > 0) {
         el.saving.className = 'saving';
         el.savingText.innerHTML =
           '2026년 기준이면 월 <strong>' + formatNumber(cmp.y2026.monthly) + '원</strong> — 2027년에는 매달 <strong>' +
           formatNumber(d) + '원</strong>, ' + res.months + '개월 동안 <strong>총 ' +
           formatNumber(dt) + '원</strong> 적게 냅니다.';
-      } else {
-        el.saving.className = 'saving is-none';
+        return;
+      }
+
+      // ③ 차이가 0인 이유를 구분해서 안내
+      el.saving.className = 'saving is-none';
+      if (res.flags.fullRepay) {
+        el.savingText.innerHTML = '두 해 모두 채무 전액을 변제하는 조건이라 2026년과 2027년의 월 변제금 차이가 없습니다.';
+      } else if (res.flags.liquidation) {
         el.savingText.innerHTML =
           '청산가치 보정으로 총 변제액이 이미 정해져 있어 2026년과 2027년의 월 변제금 차이가 없습니다.';
+      } else if (res.debt === 0) {
+        el.savingText.innerHTML = '채무를 입력하면 2026년·2027년 절감액을 함께 계산합니다.';
+      } else {
+        el.savingText.innerHTML = '2026년과 2027년의 월 변제금 차이가 없습니다.';
       }
     }
 
@@ -356,11 +392,27 @@
 
       // 숫자 출력
       el.monthlyNum.textContent = formatNumber(res.monthly);
-      el.totalLine.innerHTML = res.months + '개월 총 <strong>' + formatNumber(res.total) + '원</strong> 변제' +
-        (res.flags.fullRepay ? ' · 전액 변제' : '');
-      el.forgiven.textContent = formatNumber(res.forgiven);
-      el.rate.textContent = res.rate.toFixed(1);
-      el.rateBar.style.width = Math.min(100, Math.max(0, res.rate)).toFixed(1) + '%';
+      if (!res.formable) {
+        el.totalLine.innerHTML = res.flags.noIncome
+          ? '월 소득을 입력하면 변제 가능 금액을 계산합니다.'
+          : '가용소득이 0원이라 변제계획 산정이 어렵습니다.';
+      } else {
+        el.totalLine.innerHTML = res.months + '개월 총 <strong>' + formatNumber(res.total) + '원</strong> 변제' +
+          (res.flags.fullRepay ? ' · 전액 변제' : '');
+      }
+
+      // 가용소득 0원이면 탕감액·탕감률은 '산정 불가' (100% 탕감으로 오해하지 않도록)
+      setUnit(el.forgivenUnit, res.formable);
+      setUnit(el.rateUnit, res.formable);
+      if (res.formable) {
+        el.forgiven.textContent = formatNumber(res.forgiven);
+        el.rate.textContent = res.rate.toFixed(1);
+        el.rateBar.style.width = Math.min(100, Math.max(0, res.rate)).toFixed(1) + '%';
+      } else {
+        el.forgiven.textContent = '산정 불가';
+        el.rate.textContent = '-';
+        el.rateBar.style.width = '0%';
+      }
 
       // 비교 표
       el.tLiving26.textContent = formatNumber(cmp.y2026.living);
@@ -388,6 +440,11 @@
       renderBadges(res);
       renderSaving(cmp, res);
       renderAlerts(res, cmp);
+    }
+
+    function setUnit(node, visible) {
+      // 실제 DOM에서는 hidden 프로퍼티가 hidden 속성까지 반영한다.
+      if (node) node.hidden = !visible;
     }
 
     function signDiff(v) {

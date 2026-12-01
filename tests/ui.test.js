@@ -73,6 +73,46 @@ setValues('2,500,000', '0', '10,000,000', '20,000,000');
 ok('재산>채무 경고', store['out-alerts'].innerHTML.indexOf('재산이 총 채무보다 많습니다') !== -1,
   store['out-alerts'].innerHTML);
 
+/* 가용소득 0원: 탕감률 100%로 오해하지 않도록 '산정 불가' 표시 */
+setValues('1,500,000', '0', '50,000,000', '5,000,000');
+eq('가용소득0: 월 변제금', store['out-monthly-num'].textContent, '0');
+eq('가용소득0: 총 변제 안내', store['out-total-line'].innerHTML, '가용소득이 0원이라 변제계획 산정이 어렵습니다.');
+eq('가용소득0: 탕감액', store['out-forgiven'].textContent, '산정 불가');
+ok('가용소득0: 탕감액 단위 숨김', store['out-forgiven-unit'].hidden === true);
+eq('가용소득0: 탕감률', store['out-rate'].textContent, '-');
+ok('가용소득0: 탕감률 단위 숨김', store['out-rate-unit'].hidden === true);
+eq('가용소득0: 탕감률 막대', store['out-rate-bar'].style.width, '0%');
+ok('가용소득0: 절감 문구에 청산가치 언급 없음',
+  store['out-saving-text'].innerHTML.indexOf('청산가치') === -1, store['out-saving-text'].innerHTML);
+ok('가용소득0: 절감 문구 안내',
+  store['out-saving-text'].innerHTML.indexOf('2026·2027년 모두 변제계획 산정이 어렵습니다') !== -1,
+  store['out-saving-text'].innerHTML);
+eq('가용소득0: 절감 상태 클래스', store['out-saving'].className, 'saving is-none');
+ok('가용소득0: 알림 표시', store['out-alerts'].innerHTML.indexOf('가용소득이 0원') !== -1,
+  store['out-alerts'].innerHTML);
+
+/* 2026년에만 변제금이 있던 경우 (2027년 가용소득 0원) */
+setValues('1,600,000', '0', '50,000,000', '5,000,000');
+eq('경계: 탕감률', store['out-rate'].textContent, '-');
+ok('경계: 2026년 조건 언급',
+  store['out-saving-text'].innerHTML.indexOf('2026년 기준으로는') !== -1, store['out-saving-text'].innerHTML);
+ok('경계: 절감액 표현 없음',
+  store['out-saving-text'].innerHTML.indexOf('적게 냅니다') === -1, store['out-saving-text'].innerHTML);
+
+/* 소득 미입력 */
+setValues('', '0', '50,000,000', '5,000,000');
+eq('미입력: 탕감률', store['out-rate'].textContent, '-');
+eq('미입력: 총 변제 안내', store['out-total-line'].innerHTML, '월 소득을 입력하면 변제 가능 금액을 계산합니다.');
+ok('미입력: 안내 문구', store['out-saving-text'].innerHTML.indexOf('월 소득을 입력하면') !== -1,
+  store['out-saving-text'].innerHTML);
+
+/* 일반 케이스로 돌아오면 탕감액·탕감률 단위가 다시 보인다 */
+setValues('2,500,000', '0', '50,000,000', '5,000,000');
+ok('단위 복원(탕감액)', store['out-forgiven-unit'].hidden === false);
+ok('단위 복원(탕감률)', store['out-rate-unit'].hidden === false);
+eq('복원: 탕감액', store['out-forgiven'].textContent, '19,098,500');
+eq('복원: 탕감률', store['out-rate'].textContent, '38.2');
+
 /* 빠른 선택 칩 동작 */
 setValues('2,500,000', '0', '50,000,000', '5,000,000');
 doc.dispatch('click', {

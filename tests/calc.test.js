@@ -65,6 +65,8 @@ eq('B. 청산가치 보정 적용', b24.flags.liquidation, true);
 eq('B. 보정 후 월 변제금', b24.monthly, 1250000);
 eq('B. 보정 후 총 변제액', b24.total, 30000000);
 eq('B. 탕감률', b24.rate.toFixed(1), '62.5');
+eq('B. 청산가치 보정은 산정 가능', b24.formable, true);
+eq('B. 청산가치 보정은 noPlan 아님', b24.flags.noPlan, false);
 
 var b36 = calc.compute({ household: 1, income: 2200000, extra: 0, debt: 80000000, assets: 30000000, months: 36, year: 2027 });
 eq('B-36. 보정 후 월 변제금(올림)', b36.monthly, 833334);
@@ -75,6 +77,22 @@ eq('C. 가용소득 0', c.disposable, 0);
 eq('C. 가용소득 0 플래그', c.flags.zeroDisposable, true);
 eq('C. 변제 불가 → 총액 0', c.total, 0);
 eq('C. 청산가치 보정 없음', c.flags.liquidation, false);
+eq('C. 변제계획 산정 불가 플래그', c.flags.noPlan, true);
+eq('C. formable=false (탕감률 표시 불가)', c.formable, false);
+
+// C-1. 2026년에는 가용소득이 있었지만 2027년에는 0원이 되는 경계 (1인 / 160만)
+var c1_27 = calc.compute({ household: 1, income: 1600000, extra: 0, debt: 50000000, assets: 5000000, months: 36, year: 2027 });
+var c1_26 = calc.compute({ household: 1, income: 1600000, extra: 0, debt: 50000000, assets: 5000000, months: 36, year: 2026 });
+eq('C-1. 2027 가용소득 0', c1_27.disposable, 0);
+eq('C-1. 2027 formable=false', c1_27.formable, false);
+eq('C-1. 2026 가용소득 > 0', c1_26.disposable, 61457);
+eq('C-1. 2026 formable=true', c1_26.formable, true);
+
+// C-2. 소득 0 → 산정 불가(탕감률 100% 표시 금지), 채무 0은 산정 불가 아님
+var c2 = calc.compute({ household: 1, income: 0, extra: 0, debt: 50000000, assets: 5000000, months: 36, year: 2027 });
+eq('C-2. 소득 0 → formable=false', c2.formable, false);
+eq('C-2. 소득 0 → noIncome', c2.flags.noIncome, true);
+eq('C-2. 채무 0 → noPlan=false', calc.compute({ household: 1, income: 2500000, debt: 0, assets: 0, months: 36 }).flags.noPlan, false);
 
 // D. 채무 전액 변제 (1인 / 500만 / 채무 1,000만)
 var d = calc.compute({ household: 1, income: 5000000, extra: 0, debt: 10000000, assets: 1000000, months: 36, year: 2027 });
