@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 개인회생 월 변제금 계산기 | 생계비 6.70% 인상 반영·2026년 비교</title>
+<meta name="description" content="2027년 기준 중위소득(6.70% 인상)이 반영된 개인회생 월 변제금을 바로 계산합니다. 가구원 수·소득·채무·재산만 넣으면 예상 월 변제금, 총 변제액, 탕감률과 2026년 대비 절감액까지 한 번에 확인할 수 있습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="개인회생 계산기">
+<meta name="theme-color" content="#101b2d">
+<link rel="canonical" href="https://bomiparkkkk.github.io/rehab-calc-2027/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="개인회생 계산기">
+<meta property="og:title" content="2027 개인회생 월 변제금 계산기 (생계비 6.70% 인상 반영)">
+<meta property="og:description" content="2027년 생계비 인상으로 내 월 변제금은 얼마나 줄어들까? 2027년 기준과 2026년 기준을 나란히 비교해 드립니다.">
+<meta property="og:url" content="https://bomiparkkkk.github.io/rehab-calc-2027/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bomiparkkkk.github.io/rehab-calc-2027/#app",
+      "name": "2027 개인회생 월 변제금 계산기",
+      "url": "https://bomiparkkkk.github.io/rehab-calc-2027/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "2027년 기준 중위소득 60% 생계비를 적용해 개인회생 예상 월 변제금·총 변제액·탕감률을 계산하고 2026년 기준과 비교하는 무료 계산기.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "2027년 개인회생 생계비(기준 중위소득 60%) 적용",
+        "가구원 수별 생계비 자동 계산",
+        "청산가치 보장 보정 반영",
+        "2026년 기준 대비 월 변제금·총 변제액 비교",
+        "예상 탕감액·탕감률 계산"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bomiparkkkk.github.io/rehab-calc-2027/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 개인회생 월 변제금은 왜 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "법원은 개인회생에서 채무자의 생계비를 기준 중위소득의 60% 수준으로 봅니다. 2027년 기준 중위소득이 2026년보다 6.70% 오르면서 1인 가구 생계비가 월 1,538,543원에서 1,641,625원으로 103,082원 늘어납니다. 소득이 같다면 가용소득(소득에서 생계비를 뺀 금액)이 그만큼 줄어 월 변제금이 낮아집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과와 실제 법원이 정한 변제금이 다른 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 기준 중위소득 60% 생계비만 자동 반영한 모의 추정치입니다. 실제로는 추가 생계비 인정 여부, 소득 산정 방식(최근 1년 월평균), 배우자 소득과 재산 반영, 청산가치 평가, 변제기간 결정 등 법원의 종합 판단에 따라 달라집니다. 결과는 상담 전 참고 자료로만 사용하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "추가 생계비는 어떻게 입력해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월세·관리비 같은 주거비, 산정특례나 지속 치료가 필요한 의료비, 미성년 자녀 학원비 등 교육비처럼 기준 생계비에 이미 포함되지 않는 지출을 월 기준으로 넣으세요. 다만 인정 여부는 법원이 증빙자료를 보고 판단하므로, 전액 인정된다고 가정한 값이라면 실제보다 낮게 나올 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "‘청산가치 보정 적용’은 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "개인회생은 갚는 총액이 내가 가진 재산(청산가치)보다 적으면 인가되지 않습니다. 그래서 가용소득×변제기간으로 계산한 총액이 보유 재산보다 적으면, 재산만큼은 갚도록 총 변제액과 월 변제금을 자동으로 올려 계산합니다. 이때 배지가 표시됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "변제기간 24개월 단축은 누구나 선택할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 채무자회생법상 변제기간은 원칙적으로 3년이고, 특별한 사정이 있을 때 최장 5년입니다. 3년보다 짧게 정할지는 법원 실무준칙에 따르며, 서울회생법원은 2026년 10월 1일부터 65세 이상, 30세 미만 청년, 중증장애인, 미성년 자녀 2명 이상 양육자, 한부모가족, 전세사기피해자 등과 함께 저소득 취약채무자(최근 2년 최저임금 미만 급여, 채무 5,000만 원 이하 등)도 단축 대상에 넣었습니다. 요건을 갖춰도 법원이 수입·지출과 경위를 보고 기간을 다시 정할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "소득이 생계비보다 적으면 개인회생을 할 수 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가용소득이 0원이면 변제계획을 세울 수 없어 개인회생보다 개인파산이 적합할 수 있습니다. 다만 추가 생계비가 인정되거나 소득 산정이 달라지면 결과가 바뀔 수 있고, 소득이 전혀 없는 경우와 기초생활수급자도 개인회생이 어렵습니다. 상담을 통해 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "프리랜서·자영업자도 계산할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 영업소득자도 개인회생을 신청할 수 있습니다. 다만 소득 산정에서 급여소득자와 차이가 있고, 법원이 외부 회생위원을 선임해 소득·재산을 조사하는 경우가 많아 비용과 기간이 더 들 수 있습니다. 계산기에는 최근 월평균 실수령액을 넣으면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 소득·채무 정보가 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 모든 계산은 방문자의 브라우저 안에서만 이루어지며 입력값을 저장하거나 전송하지 않습니다. 페이지를 닫으면 입력값도 사라집니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="개인회생 계산기 홈">
+      <span class="brand-mark" aria-hidden="true">2027</span>
+      <span class="brand-text">개인회생 계산기<em>월 변제금 계산</em></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html" aria-current="page">계산기</a>
+      <a href="guide-2027-living-cost.html">생계비 인상</a>
+      <a href="guide-eligibility.html">신청자격</a>
+      <a href="guide-liquidation-value.html">청산가치</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================ HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>2027. 1. 1. 시행 · 기준 중위소득 6.70% 인상 반영</p>
+      <h1 id="hero-title">2027 개인회생<br class="br-m"> <span class="accent">월 변제금 계산기</span></h1>
+      <p class="lede">가구원 수와 월 소득, 채무·재산만 입력하면 2027년 기준 예상 월 변제금과 탕감률을 바로 보여 드립니다. 2026년 기준으로 신청했을 때와 나란히 비교해 <strong>매달 얼마, 총 얼마가 줄어드는지</strong>도 확인하세요.</p>
+      <ul class="hero-stats">
+        <li>
+          <span class="stat-label">1인 가구 생계비</span>
+          <strong>153만 8,543원 <span aria-hidden="true">→</span> 164만 1,625원</strong>
+        </li>
+        <li>
+          <span class="stat-label">4인 가구 생계비</span>
+          <strong>389만 6,843원 <span aria-hidden="true">→</span> 415만 7,931원</strong>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 광고 영역 (상단) — 광고 코드를 넣으면 :empty 규칙이 풀리며 표시됩니다 -->
+  <div class="ad-slot" id="ad-slot-top"><!-- AD SLOT: TOP --></div>
+
+  <!-- ====================================================== CALCULATOR -->
+  <section class="section" id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="calc-title">내 월 변제금 계산하기</h2>
+        <p>값을 바꾸면 결과가 바로 갱신됩니다. 모든 계산은 이 브라우저 안에서만 이루어집니다.</p>
+      </div>
+
+      <div class="calc-grid">
+
+        <!-- ------------------------------------------------- form -->
+        <form class="calc-form" id="calc-form" novalidate>
+          <fieldset class="field">
+            <legend>가구원 수 <span class="hint">본인 포함</span></legend>
+            <div class="seg seg-6">
+              <input type="radio" name="household" id="hh1" value="1" checked>
+              <label for="hh1">1인</label>
+              <input type="radio" name="household" id="hh2" value="2">
+              <label for="hh2">2인</label>
+              <input type="radio" name="household" id="hh3" value="3">
+              <label for="hh3">3인</label>
+              <input type="radio" name="household" id="hh4" value="4">
+              <label for="hh4">4인</label>
+              <input type="radio" name="household" id="hh5" value="5">
+              <label for="hh5">5인</label>
+              <input type="radio" name="household" id="hh6" value="6">
+              <label for="hh6">6인</label>
+            </div>
+            <p class="field-note" id="living-note">2027년 1인 기준 생계비 1,641,625원이 적용됩니다.</p>
+          </fieldset>
+
+          <div class="field">
+            <label for="income">월 평균 세후 소득</label>
+            <p class="help">세금·4대보험을 뺀 실수령액 기준입니다. 직장인은 최근 1년 월평균으로 보는 것이 일반적입니다.</p>
+            <div class="money-input">
+              <input id="income" name="income" type="text" inputmode="numeric" autocomplete="off" value="2,500,000" placeholder="2,500,000" aria-describedby="income-note">
+              <span class="suffix" aria-hidden="true">원</span>
+            </div>
+            <div class="chips" role="group" aria-label="소득 빠른 선택">
+              <button type="button" class="chip" data-target="income" data-value="2000000">200만</button>
+              <button type="button" class="chip" data-target="income" data-value="2500000">250만</button>
+              <button type="button" class="chip" data-target="income" data-value="3000000">300만</button>
+              <button type="button" class="chip" data-target="income" data-value="4000000">400만</button>
+            </div>
+            <p class="field-note" id="income-note">소득이 생계비보다 적으면 가용소득이 0원으로 계산됩니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="extra">추가 생계비 <span class="hint">선택</span></label>
+            <p class="help">주거비(월세·관리비), 의료비, 교육비처럼 기준 생계비에 포함되지 않는 지출을 월 기준으로 넣으세요. 인정 여부는 법원이 판단합니다.</p>
+            <div class="money-input">
+              <input id="extra" name="extra" type="text" inputmode="numeric" autocomplete="off" value="0" placeholder="0">
+              <span class="suffix" aria-hidden="true">원</span>
+            </div>
+            <div class="chips" role="group" aria-label="추가 생계비 빠른 선택">
+              <button type="button" class="chip" data-target="extra" data-value="0">없음</button>
+              <button type="button" class="chip" data-target="extra" data-value="200000">20만</button>
+              <button type="button" class="chip" data-target="extra" data-value="400000">40만</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="debt">총 채무액</label>
+            <p class="help">이자·연체이자를 포함한 전체 채무입니다.</p>
+            <div class="money-input">
+              <input id="debt" name="debt" type="text" inputmode="numeric" autocomplete="off" value="50,000,000" placeholder="50,000,000" aria-describedby="debt-note">
+              <span class="suffix" aria-hidden="true">원</span>
+            </div>
+            <div class="chips" role="group" aria-label="채무액 빠른 선택">
+              <button type="button" class="chip" data-target="debt" data-value="20000000">2천만</button>
+              <button type="button" class="chip" data-target="debt" data-value="50000000">5천만</button>
+              <button type="button" class="chip" data-target="debt" data-value="100000000">1억</button>
+              <button type="button" class="chip" data-target="debt" data-value="300000000">3억</button>
+            </div>
+            <p class="field-note" id="debt-note">신청 한도는 무담보 채무 10억 원, 담보부 채무 15억 원 이하입니다(각각 별도 판단).</p>
+          </div>
+
+          <div class="field">
+            <label for="assets">보유 재산 총액</label>
+            <p class="help">예금, 전세보증금 반환채권, 자동차, 보험 해약환급금 등 청산가치로 평가되는 재산입니다. 담보로 잡힌 재산은 담보채무와 함께 따로 봅니다.</p>
+            <div class="money-input">
+              <input id="assets" name="assets" type="text" inputmode="numeric" autocomplete="off" value="5,000,000" placeholder="5,000,000" aria-describedby="assets-note">
+              <span class="suffix" aria-hidden="true">원</span>
+            </div>
+            <p class="field-note" id="assets-note">재산이 채무보다 많으면 개인회생 인가가 어려울 수 있습니다.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>변제 기간</legend>
+            <div class="seg seg-2">
+              <input type="radio" name="months" id="m36" value="36" checked>
+              <label for="m36">36개월 <small>원칙(3년)</small></label>
+              <input type="radio" name="months" id="m24" value="24">
+              <label for="m24">24개월 <small>단축 특례</small></label>
+            </div>
+            <p class="field-note">단축은 65세 이상·30세 미만 청년·미성년 자녀 2명 이상·한부모·전세사기피해자·저소득 취약채무자 등 법원 실무준칙 대상자에 한해 검토됩니다.</p>
+          </fieldset>
+        </form>
+
+        <!-- ------------------------------------------------- result -->
+        <aside class="result" aria-label="계산 결과">
+          <div class="result-hero">
+            <p class="result-eyebrow"><span class="tag">2027</span> 예상 월 변제금</p>
+            <p class="result-amount" id="out-monthly" aria-live="polite"><span id="out-monthly-num">858,375</span><span class="won">원</span></p>
+            <p class="result-sub" id="out-total-line">36개월 총 <strong>30,901,500원</strong> 변제</p>
+            <div class="badges" id="out-badges" hidden></div>
+          </div>
+
+          <div class="saving" id="out-saving">
+            <span class="saving-icon" aria-hidden="true">↓</span>
+            <p id="out-saving-text" style="margin:0">2026년 기준이면 월 961,457원 — 2027년에는 <strong>매달 103,082원</strong>, 36개월 동안 <strong>총 3,710,952원</strong> 적게 냅니다.</p>
+          </div>
+
+          <div class="compare">
+            <h3>2026년 vs 2027년 <span class="h3-sub">같은 조건으로 비교</span></h3>
+            <table>
+              <caption class="sr-only">2026년 기준과 2027년 기준의 생계비·월 변제금·총 변제액 비교</caption>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">2026년</th>
+                  <th scope="col">2027년</th>
+                  <th scope="col">차이</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">인정 생계비</th>
+                  <td id="t-living-26">1,538,543</td>
+                  <td id="t-living-27" class="is-2027">1,641,625</td>
+                  <td id="t-living-diff" class="diff">+103,082</td>
+                </tr>
+                <tr>
+                  <th scope="row">월 변제금</th>
+                  <td id="t-monthly-26">961,457</td>
+                  <td id="t-monthly-27" class="is-2027">858,375</td>
+                  <td id="t-monthly-diff" class="diff">−103,082</td>
+                </tr>
+                <tr>
+                  <th scope="row">총 변제액</th>
+                  <td id="t-total-26">34,612,452</td>
+                  <td id="t-total-27" class="is-2027">30,901,500</td>
+                  <td id="t-total-diff" class="diff">−3,710,952</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <dl class="metrics">
+            <div class="metric">
+              <dt>예상 탕감액</dt>
+              <dd><span id="out-forgiven">19,098,500</span><span class="unit">원</span></dd>
+            </div>
+            <div class="metric is-rate">
+              <dt>예상 탕감률</dt>
+              <dd><span id="out-rate">38.2</span><span class="unit">%</span></dd>
+              <div class="ratebar" aria-hidden="true"><span id="out-rate-bar" style="width:38.2%"></span></div>
+            </div>
+          </dl>
+
+          <div class="alerts" id="out-alerts"></div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-print">결과 인쇄·저장</button>
+            <button type="button" class="btn" id="btn-reset">입력 초기화</button>
+          </div>
+
+          <p class="disclaimer"><strong>참고용 추정치입니다.</strong> 이 계산기는 기준 중위소득 60% 생계비만 자동 반영한 모의 계산 결과이며, 법적 효력이 없습니다. 실제 변제금은 추가 생계비 인정 여부, 배우자 소득·재산 반영, 청산가치 평가, 변제기간 결정 등 법원의 인가 결정에 따라 달라지며, 이 결과가 인가나 면책을 보장하지 않습니다.</p>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 광고 영역 (결과 하단) -->
+  <div class="ad-slot" id="ad-slot-result"><!-- AD SLOT: RESULT --></div>
+
+  <!-- ================================================= 2026 vs 2027 -->
+  <section class="section" aria-labelledby="living-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="living-title">2027년 생계비는 얼마나 올랐나</h2>
+        <p>법원이 보는 생계비는 기준 중위소득의 60%입니다. 2027년 기준 중위소득은 역대 최대인 6.70% 인상으로 확정됐습니다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <caption>가구원 수별 개인회생 생계비(기준 중위소득 60%) — 2026년 vs 2027년</caption>
+          <thead>
+            <tr>
+              <th scope="col">가구원 수</th>
+              <th scope="col">2026년 생계비</th>
+              <th scope="col">2027년 생계비</th>
+              <th scope="col">월 증가</th>
+              <th scope="col">36개월 누적</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-highlight">
+              <th scope="row">1인</th>
+              <td>1,538,543원</td>
+              <td class="strong-2027">1,641,625원</td>
+              <td class="up">+103,082원</td>
+              <td>3,710,952원</td>
+            </tr>
+            <tr>
+              <th scope="row">2인</th>
+              <td>2,519,575원</td>
+              <td class="strong-2027">2,688,387원</td>
+              <td class="up">+168,812원</td>
+              <td>6,077,232원</td>
+            </tr>
+            <tr>
+              <th scope="row">3인</th>
+              <td>3,215,422원</td>
+              <td class="strong-2027">3,430,855원</td>
+              <td class="up">+215,433원</td>
+              <td>7,755,588원</td>
+            </tr>
+            <tr>
+              <th scope="row">4인</th>
+              <td>3,896,843원</td>
+              <td class="strong-2027">4,157,931원</td>
+              <td class="up">+261,088원</td>
+              <td>9,399,168원</td>
+            </tr>
+            <tr>
+              <th scope="row">5인</th>
+              <td>4,534,031원</td>
+              <td class="strong-2027">4,837,811원</td>
+              <td class="up">+303,780원</td>
+              <td>10,936,080원</td>
+            </tr>
+            <tr>
+              <th scope="row">6인</th>
+              <td>5,133,571원</td>
+              <td class="strong-2027">5,477,521원</td>
+              <td class="up">+343,950원</td>
+              <td>12,382,200원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">생계비는 기준 중위소득 × 60%를 원 단위로 반올림한 금액입니다. 36개월 누적은 월 증가액에 36을 곱한 값으로, 실제 절감액은 청산가치 보정과 법원 판단에 따라 달라집니다.</p>
+
+      <div class="prose" style="margin-top:22px">
+        <h3>생계비가 오르면 변제금이 줄어드는 구조</h3>
+        <p>개인회생에서 매달 갚는 돈(가용소득)은 <strong>소득에서 세금·보험료와 생계비를 뺀 나머지</strong>입니다. 소득이 그대로여도 생계비가 올라가면 가용소득이 줄고, 그만큼 월 변제금이 낮아집니다. 2027년 1월 1일 이후 변제계획을 인가받는 사건부터 이 금액이 적용됩니다.</p>
+        <p>다만 세 가지를 함께 봐야 합니다. 첫째, 실제 인정 생계비는 법원이 정하는 금액이라 기준 중위소득 60%와 차이가 날 수 있습니다. 둘째, 총 변제액이 보유 재산(청산가치)보다 적으면 재산만큼은 갚아야 하므로 절감폭이 줄거나 사라질 수 있습니다. 셋째, 신청 시점과 변제개시일이 2026년이면 2026년 금액이 기준이 됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== HOW IT WORKS -->
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-title">계산 원리</h2>
+        <p>법원이 변제계획을 세우는 순서를 그대로 따라 계산합니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <strong>가용소득 = 월 소득 − (기준 생계비 + 추가 생계비)</strong>
+          소득이 생계비보다 적으면 0원으로 처리합니다.
+        </li>
+        <li>
+          <strong>월 변제금 = 가용소득</strong>
+          36개월을 기본으로 하되, 단축 대상자라면 24개월로도 계산해 볼 수 있습니다.
+        </li>
+        <li>
+          <strong>청산가치 보장 확인</strong>
+          총 변제액(가용소득 × 개월 수)이 보유 재산보다 적으면 재산만큼으로 총 변제액을 올립니다.
+        </li>
+        <li>
+          <strong>탕감액·탕감률 계산</strong>
+          총 채무 − 총 변제액이 탕감액, 총 채무 대비 비율이 탕감률입니다. 총 변제액이 채무보다 크면 ‘전액 변제’로 표시됩니다.
+        </li>
+      </ol>
+
+      <div class="formula" style="margin-top:16px">
+        <code>가용소득 <span class="op">=</span> max(0, 월소득 <span class="op">−</span> (생계비 <span class="op">+</span> 추가생계비))<br>
+총 변제액 <span class="op">=</span> max(가용소득 <span class="op">×</span> 개월수, <span class="hi">보유 재산</span>)<br>
+탕감률 <span class="op">=</span> (총 채무 <span class="op">−</span> 총 변제액) <span class="op">÷</span> 총 채무 <span class="op">×</span> 100</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================== LINK CARDS -->
+  <section class="section" aria-labelledby="guides-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="guides-title">더 알아보기</h2>
+        <p>계산 결과를 해석할 때 필요한 배경을 정리했습니다.</p>
+      </div>
+      <ul class="related">
+        <li>
+          <a href="guide-2027-living-cost.html">
+            <span>
+              <span class="rel-title">2027년 개인회생 생계비 인상 총정리</span>
+              <span class="rel-desc">6.70% 인상 확정 경위, 가구원 수별 2026년 비교표, 월 변제금이 얼마나 달라지는지 계산 예시까지.</span>
+            </span>
+            <span class="rel-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="guide-eligibility.html">
+            <span>
+              <span class="rel-title">개인회생 신청자격·채무한도·단축 조건</span>
+              <span class="rel-desc">무담보 10억·담보 15억 한도, 계속 소득 요건, 2026년 10월 1일 시행된 변제기간 24개월 단축 대상 정리.</span>
+            </span>
+            <span class="rel-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="guide-liquidation-value.html">
+            <span>
+              <span class="rel-title">청산가치 보장의 원칙과 추가 생계비 팁</span>
+              <span class="rel-desc">왜 계산 결과에 ‘청산가치 보정’이 붙는지, 추가 생계비는 어떤 자료로 인정받는지.</span>
+            </span>
+            <span class="rel-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ FAQ -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>2027년 개인회생 월 변제금은 왜 줄어드나요?</summary>
+          <div class="faq-a">
+            <p>법원은 개인회생에서 채무자의 생계비를 기준 중위소득의 60% 수준으로 봅니다. 2027년 기준 중위소득이 2026년보다 6.70% 오르면서 1인 가구 생계비가 월 1,538,543원에서 1,641,625원으로 103,082원 늘어납니다. 소득이 같다면 가용소득이 그만큼 줄어 월 변제금이 낮아집니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>계산 결과와 실제 법원이 정한 변제금이 다른 이유는 무엇인가요?</summary>
+          <div class="faq-a">
+            <p>이 계산기는 기준 중위소득 60% 생계비만 자동 반영한 모의 추정치입니다. 실제로는 추가 생계비 인정 여부, 소득 산정 방식(최근 1년 월평균), 배우자 소득과 재산 반영, 청산가치 평가, 변제기간 결정 등 법원의 종합 판단에 따라 달라집니다. 결과는 상담 전 참고 자료로만 사용하세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>추가 생계비는 어떻게 입력해야 하나요?</summary>
+          <div class="faq-a">
+            <p>월세·관리비 같은 주거비, 산정특례나 지속 치료가 필요한 의료비, 미성년 자녀 학원비 등 교육비처럼 기준 생계비에 이미 포함되지 않는 지출을 월 기준으로 넣으세요. 다만 인정 여부는 법원이 증빙자료를 보고 판단하므로, 전액 인정된다고 가정한 값이라면 실제보다 낮게 나올 수 있습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>‘청산가치 보정 적용’은 무슨 뜻인가요?</summary>
+          <div class="faq-a">
+            <p>개인회생은 갚는 총액이 내가 가진 재산(청산가치)보다 적으면 인가되지 않습니다. 그래서 가용소득×변제기간으로 계산한 총액이 보유 재산보다 적으면, 재산만큼은 갚도록 총 변제액과 월 변제금을 자동으로 올려 계산합니다. 이때 배지가 표시됩니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>변제기간 24개월 단축은 누구나 선택할 수 있나요?</summary>
+          <div class="faq-a">
+            <p>아닙니다. 채무자회생법상 변제기간은 원칙적으로 3년이고, 특별한 사정이 있을 때 최장 5년입니다. 3년보다 짧게 정할지는 법원 실무준칙에 따르며, 서울회생법원은 2026년 10월 1일부터 65세 이상, 30세 미만 청년, 중증장애인, 미성년 자녀 2명 이상 양육자, 한부모가족, 전세사기피해자 등과 함께 저소득 취약채무자(최근 2년 최저임금 미만 급여, 채무 5,000만 원 이하 등)도 단축 대상에 넣었습니다. 요건을 갖춰도 법원이 수입·지출과 경위를 보고 기간을 다시 정할 수 있습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>소득이 생계비보다 적으면 개인회생을 할 수 없나요?</summary>
+          <div class="faq-a">
+            <p>가용소득이 0원이면 변제계획을 세울 수 없어 개인회생보다 개인파산이 적합할 수 있습니다. 다만 추가 생계비가 인정되거나 소득 산정이 달라지면 결과가 바뀔 수 있고, 소득이 전혀 없는 경우와 기초생활수급자도 개인회생이 어렵습니다. 상담을 통해 확인하세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>프리랜서·자영업자도 계산할 수 있나요?</summary>
+          <div class="faq-a">
+            <p>네. 영업소득자도 개인회생을 신청할 수 있습니다. 다만 소득 산정에서 급여소득자와 차이가 있고, 법원이 외부 회생위원을 선임해 소득·재산을 조사하는 경우가 많아 비용과 기간이 더 들 수 있습니다. 계산기에는 최근 월평균 실수령액을 넣으면 됩니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>입력한 소득·채무 정보가 서버로 전송되나요?</summary>
+          <div class="faq-a">
+            <p>아니요. 모든 계산은 방문자의 브라우저 안에서만 이루어지며 입력값을 저장하거나 전송하지 않습니다. 페이지를 닫으면 입력값도 사라집니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CTA -->
+  <section class="section" aria-label="계산기로 돌아가기">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>내 조건으로 다시 계산해 보기</h2>
+        <p>가구원 수와 소득만 바꿔도 결과가 바로 달라집니다. 2027년 신청 예정이라면 지금 숫자로 미리 확인해 두세요.</p>
+        <a class="btn" href="#calculator">월 변제금 계산하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 광고 영역 (하단) -->
+  <div class="ad-slot" id="ad-slot-bottom"><!-- AD SLOT: BOTTOM --></div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">2027</span>
+        <span class="brand-text">개인회생 계산기<em>월 변제금 계산</em></span>
+      </a>
+      <nav aria-label="바닥글 메뉴">
+        <a href="index.html">계산기</a>
+        <a href="guide-2027-living-cost.html">생계비 인상</a>
+        <a href="guide-eligibility.html">신청자격</a>
+        <a href="guide-liquidation-value.html">청산가치</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+    <p class="footer-note"><strong>고지</strong> 이 사이트의 계산 결과는 공개된 기준 중위소득과 법령·법원 실무 자료를 바탕으로 한 참고용 추정치이며, 법률 자문이나 인가 결과를 보장하지 않습니다. 구체적인 사건은 변호사·법무사 상담 또는 관할 법원 안내를 확인하세요.</p>
+    <p class="footer-legal">기준 자료: 보건복지부 2027년 기준 중위소득(2026. 7. 28. 의결) · 채무자 회생 및 파산에 관한 법률 · 서울회생법원 실무준칙 제424호 · 최종 업데이트 2026. 12. 1.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

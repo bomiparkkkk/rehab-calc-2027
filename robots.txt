@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 광고 크롤러에 의한 계산기 페이지 색인은 허용합니다.
+Sitemap: https://bomiparkkkk.github.io/rehab-calc-2027/sitemap.xml
